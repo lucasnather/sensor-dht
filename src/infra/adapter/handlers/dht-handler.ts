@@ -1,0 +1,23 @@
+import { HistoryDhtService } from "@/application/services/HistoryDHTService.ts";
+import { Publisher } from "@/infra/messaging/publisher.ts";
+import type { MQTTMEssage } from "../../../utils/mapper/types/mqtt-message.ts";
+
+export async function handleDHTMessage(payloadStr: string) {
+  try {
+    const payload: MQTTMEssage = JSON.parse(payloadStr);
+
+    if (
+      !payload.serial ||
+      payload.temperature === undefined ||
+      payload.humidity === undefined
+    ) {
+      console.error("Payload inválido em /dht:", payload);
+      return;
+    }
+
+    HistoryDhtService.getInstance().createHistoryDht(payload);
+    Publisher.getInstance().publisher(payloadStr);
+  } catch (err) {
+    console.error("Erro ao processar mensagem MQTT:", err);
+  }
+}

@@ -1,0 +1,49 @@
+services:
+  dht-database:
+    image: postgres:18
+    container_name: dht-database
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: dht
+    networks:
+      - dht-network
+  dht-redis:
+    image: redis
+    container_name: dht-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    networks:
+      - dht-network
+  dht-rabbit:
+    image: rabbitmq:3-management
+    container_name: dht-rabbit
+    restart: always
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    networks:
+      - dht-network
+  dht-mosquitto:
+    image: eclipse-mosquitto
+    container_name: dht-mosquitto
+    restart: always
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/data:/mosquitto/data
+      - ./mosquitto/log:/mosquitto/log
+    networks:
+      - dht-network
+
+networks:
+  dht-network:
+    driver: bridge

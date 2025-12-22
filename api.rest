@@ -1,0 +1,32 @@
+POST http://localhost:8080/api/projects HTTP/1.1
+content-type: application/json
+
+{
+    "name": "Sensor DHT",
+    "userId": "c8e78ad0-f0b9-41f2-a600-f50326c02093"
+}
+
+###
+
+GET http://localhost:8080/api/projects HTTP/1.1
+content-type: application/json
+
+###
+
+POST http://localhost:8080/api/dhts HTTP/1.1
+content-type: application/json
+
+{
+    "serial": "P1V1",
+    "userId": "c8e78ad0-f0b9-41f2-a600-f50326c02093"
+}
+
+###
+
+GET http://localhost:8080/api/dhts HTTP/1.1
+content-type: application/json
+
+###
+
+GET http://localhost:8080/api/history/dht HTTP/1.1
+content-type: application/json
