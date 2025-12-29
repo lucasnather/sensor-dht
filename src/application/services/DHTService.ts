@@ -1,9 +1,9 @@
 import { DHT } from "@/domain/entities/Dht.ts";
 import type { IDHT } from "@/domain/interfaces/IDHT.ts";
-import { DHTRepository } from "@/infra/repository/dht-repository.ts";
 import crypto from "node:crypto";
 import type { CreateDHTDTO } from "../dto/request/dht.ts";
 import type { DHTResponse } from "../dto/response/dht.ts";
+import { DHTRepository } from "@/infra/persistance/postgres/repository/dht-repository.ts";
 
 export class DhtService {
   private static singleton: DhtService;

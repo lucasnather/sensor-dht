@@ -1,11 +1,11 @@
 import { HistoryDHT } from "@/domain/entities/HistoryDHT.ts";
 import type { IDHT } from "@/domain/interfaces/IDHT.ts";
 import type { IHistoryDHT } from "@/domain/interfaces/IHistoryDHT.ts";
-import { DHTRepository } from "@/infra/repository/dht-repository.ts";
-import { HistoryDHTRepository } from "@/infra/repository/history-repository.ts";
 import crypto from "node:crypto";
 import type { CreateHistoryDHTDTO } from "../dto/request/historyDht.ts";
 import type { HistoryDHTResponseDTO } from "../dto/response/historyDht.ts";
+import { HistoryDHTRepository } from "@/infra/persistance/postgres/repository/history-repository.ts";
+import { DHTRepository } from "@/infra/persistance/postgres/repository/dht-repository.ts";
 
 export class HistoryDhtService {
   static singleton: HistoryDhtService;

@@ -1,7 +1,8 @@
 import { HistoryDhtService } from "@/application/services/HistoryDHTService.ts";
-import { DHTRepository } from "@/infra/repository/dht-repository.ts";
-import { HistoryDHTRepository } from "@/infra/repository/history-repository.ts";
+
 import { Router } from "express";
+import { HistoryDHTRepository } from "@/infra/persistance/postgres/repository/history-repository.ts";
+import { DHTRepository } from "@/infra/persistance/postgres/repository/dht-repository.ts";
 import { HistoryDHTController } from "../controller/HIstoryDHTController.ts";
 
 const router = Router();

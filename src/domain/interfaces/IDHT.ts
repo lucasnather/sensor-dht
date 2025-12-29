@@ -1,4 +1,4 @@
-import type { DHTEntity } from "@/infra/entities/DHTEntity.ts";
+import type { DHTEntity } from "@/infra/persistance/postgres/entities/DHTEntity.ts";
 import type { DHT } from "../entities/Dht.ts";
 
 export interface IDHT {

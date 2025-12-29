@@ -1,7 +1,7 @@
 import { ProjectService } from "@/application/services/ProjectService.ts";
-import { ProjectRepository } from "@/infra/repository/project-repository.ts";
 import { Router } from "express";
 import { ProjectController } from "../controller/ProjectController.ts";
+import { ProjectRepository } from "@/infra/persistance/postgres/repository/project-repository.ts";
 
 const router = Router();
 

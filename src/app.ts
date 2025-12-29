@@ -4,13 +4,13 @@ import { createServer } from "node:http";
 import "reflect-metadata";
 import { Server } from "socket.io";
 import { Mqtt } from "./infra/adapter/mqtt.ts";
-import { AppDataSource } from "./infra/data-source.ts";
 import { Consumer } from "./infra/messaging/consumer.ts";
-import { EventsMessage } from "./infra/socketio/events-message.ts";
+import { EventsMessage } from "./presentation/socketio/events-message.ts";
 import { dhtRouter } from "./presentation/routes/dht-router.ts";
 import { historyDhtRouter } from "./presentation/routes/history-dht-router.ts";
 import { projectRouter } from "./presentation/routes/project-router.ts";
 import { initServices } from "./utils/init-services.ts";
+import { AppDataSource } from "./infra/persistance/postgres/data-source.ts";
 
 const app = express();
 const httpServer = createServer(app);
@@ -45,4 +45,6 @@ try {
   console.error(error);
 }
 
-httpServer.listen(process.env.PORT, () => {});
+httpServer.listen(process.env.PORT, () => {
+  console.log(`Server running on port http://localhost:${process.env.PORT}`);
+});

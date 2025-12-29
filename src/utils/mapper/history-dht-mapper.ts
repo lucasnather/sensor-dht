@@ -1,5 +1,5 @@
 import { HistoryDHT } from "@/domain/entities/HistoryDHT.ts";
-import type { HistoryDHTEntity } from "@/infra/entities/HistoryDHTEntity.ts";
+import type { HistoryDHTEntity } from "@/infra/persistance/postgres/entities/HistoryDHTEntity.ts";
 
 export class HistoryDHTMapper {
   static toDomain(historyDhtEntity: HistoryDHTEntity): HistoryDHT {

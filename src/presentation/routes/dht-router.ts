@@ -1,7 +1,7 @@
 import { DhtService } from "@/application/services/DHTService.ts";
-import { DHTRepository } from "@/infra/repository/dht-repository.ts";
 import { Router } from "express";
 import { DHTController } from "../controller/DHTController.ts";
+import { DHTRepository } from "@/infra/persistance/postgres/repository/dht-repository.ts";
 
 const router = Router();
 

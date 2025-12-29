@@ -1,4 +1,4 @@
-import type { PRojectEntity } from "@/infra/entities/ProjectEntity.ts";
+import type { PRojectEntity } from "@/infra/persistance/postgres/entities/ProjectEntity.ts";
 import type { Project } from "../entities/Project.ts";
 import type { ProjectUser } from "../entities/ProjectUser.ts";
 

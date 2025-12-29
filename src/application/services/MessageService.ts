@@ -1,5 +1,5 @@
-import { LastEvents } from "@/infra/redis/last-events.ts";
-import { EventsMessage } from "@/infra/socketio/events-message.ts";
+import { LastEvents } from "@/infra/persistance/redis/last-events.ts";
+import { EventsMessage } from "@/presentation/socketio/events-message.ts";
 
 export class MessageService {
   private static instance: MessageService | null = null;

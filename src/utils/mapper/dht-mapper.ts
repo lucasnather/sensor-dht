@@ -1,5 +1,5 @@
 import { DHTProject } from "@/domain/entities/DHTProject.ts";
-import type { DHTEntity } from "@/infra/entities/DHTEntity.ts";
+import type { DHTEntity } from "@/infra/persistance/postgres/entities/DHTEntity.ts";
 
 export class DHTMapper {
   static toDomain(dhtEntity: DHTEntity): DHTProject {

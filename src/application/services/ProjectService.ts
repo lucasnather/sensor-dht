@@ -1,9 +1,9 @@
 import { Project } from "@/domain/entities/Project.ts";
 import type { IProject } from "@/domain/interfaces/IProject.ts";
-import { ProjectRepository } from "@/infra/repository/project-repository.ts";
 import crypto from "node:crypto";
 import type { CreateProjectDTO } from "../dto/request/project.ts";
 import type { ProjectReponse } from "../dto/response/project.ts";
+import { ProjectRepository } from "@/infra/persistance/postgres/repository/project-repository.ts";
 
 export class ProjectService {
   static singleton: ProjectService;
