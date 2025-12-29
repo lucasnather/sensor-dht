@@ -36,13 +36,11 @@ app.use("/api", dhtRouter);
 app.use("/api", historyDhtRouter);
 
 try {
-  console.log("Conectando ao banco de dados...");
   await AppDataSource.initialize();
-
   initServices();
   Mqtt.getInstance();
   Consumer.getInstance().consumer();
-  console.log("Banco de dados conectado com sucesso!");
+ 
 } catch (error) {
   console.error(error);
 }

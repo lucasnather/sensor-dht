@@ -36,29 +36,20 @@ export class LastEvents implements ILastEvent {
   }
 
   async set(lastEvent: MQTTMEssage): Promise<void> {
-    // Garante que estamos conectados (connect é idempotente/seguro)
     await this.connect();
 
     try {
       await this.client.set(lastEvent.serial, JSON.stringify(lastEvent));
-      //EventsMessage.getInstance().emitState(lastEvent);
     } catch (err) {
       console.error("Erro ao salvar last event (redis set):", err);
-    }
-
-    try {
-    } catch (err) {
-      console.error("Erro ao emitir evento websocket:", err);
     }
   }
 
   async connect() {
     try {
-      // @ts-ignore - some redis client versions expose isOpen
       if ((this.client as any).isOpen) return;
       await this.client.connect();
     } catch (err) {
-      // Log e segue — evitar exceção que interrompa o fluxo de mensagens
       console.error("Erro ao conectar ao Redis:", err);
     }
   }

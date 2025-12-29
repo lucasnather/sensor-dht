@@ -11,3 +11,5 @@ export async function initServices() {
   LastEvents.getInstance();
   Publisher.getInstance();
 }
+
+
