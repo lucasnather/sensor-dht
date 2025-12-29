@@ -1,6 +1,6 @@
 import { HistoryDhtService } from "@/application/services/HistoryDHTService.ts";
-import { Publisher } from "@/infra/messaging/publisher.ts";
-import type { MQTTMEssage } from "../../../utils/mapper/types/mqtt-message.ts";
+import { Publisher } from "@/infra/adapter/rabbitmq/publisher.ts";
+import type { MQTTMEssage } from "../../../../utils/mapper/types/mqtt-message.ts";
 
 export async function handleDHTMessage(payloadStr: string) {
   try {
