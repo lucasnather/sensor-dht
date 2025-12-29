@@ -57,12 +57,12 @@ export class HistoryDhtService {
     const historyDht = await this.historyDhtrepository.getHistoryDHTs();
 
     return historyDht.map((historyDht) => ({
-      id: historyDht.getId(),
-      serial: historyDht.getSerial(),
-      temperature: historyDht.getTemperature(),
-      humidity: historyDht.getHumidity(),
-      createdAt: historyDht.getCreatedAt(),
-      updatedAt: historyDht.getUpdatedAt(),
+      id: historyDht.id(),
+      serial: historyDht.serial(),
+      temperature: historyDht.temperature(),
+      humidity: historyDht.humidity(),
+      createdAt: historyDht.createdAt(),
+      updatedAt: historyDht.updatedAt(),
     }));
   }
 }

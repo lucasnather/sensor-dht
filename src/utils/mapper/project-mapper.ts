@@ -23,10 +23,10 @@ export class ProjectMapper {
 
   static toEntity(project: Project): PRojectEntity {
     const projectEntity = new PRojectEntity();
-    projectEntity.id = project.id;
-    projectEntity.name = project.name;
-    projectEntity.createdAt = project.createdAt;
-    projectEntity.users.id = project.userId;
+    projectEntity.id = project.id();
+    projectEntity.name = project.name();
+    projectEntity.createdAt = project.createdAt();
+    projectEntity.users.id = project.userId();
     return projectEntity;
   }
 }

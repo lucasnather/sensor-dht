@@ -18,7 +18,7 @@ export class DHTRepository implements IDHT {
 
   async createDHT(dht: DHT): Promise<void> {
     const project = await this.projectRepository.findOneBy({
-      id: dht.projectId,
+      id: dht.projectId(),
     });
 
     if (!project) {
@@ -26,8 +26,8 @@ export class DHTRepository implements IDHT {
     }
 
     const dhtToSave = new DHTEntity();
-    dhtToSave.id = dht.id;
-    dhtToSave.serial = dht.serial;
+    dhtToSave.id = dht.id();
+    dhtToSave.serial = dht.serial();
     dhtToSave.projects = project!;
 
     await this.dhtrepository.insert(dhtToSave);

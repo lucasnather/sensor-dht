@@ -1,41 +1,59 @@
 export class Project {
-  id: string;
-  userId: string;
-  name: string;
-  createdAt: Date;
-  updatedAt: Date;
-
+  private _id: string;
+  private _name: string;
+  private _userId: string;
+  private _createdAt: Date;
+  private _updatedAt: Date;
   constructor(
-    id: string,
-    userId: string,
-    name: string,
-    createdAt: Date,
-    updatedAt: Date
+    _id: string,
+    _userId: string,
+    _name: string,
+    _createdAt: Date,
+    _updatedAt: Date
   ) {
-    this.id = id;
-    this.userId = userId;
-    this.name = name;
-    this.createdAt = createdAt;
-    this.updatedAt = updatedAt;
+    this._id = _id;
+    this._userId = _userId;
+    this._name = _name;
+    this._createdAt = _createdAt || new Date();
+    this._updatedAt = _updatedAt || new Date();
+    this.validate();
   }
 
-  getId() {
-    return this.id;
+  id() {
+    return this._id;
   }
 
-  getName() {
-    return this.name;
+  validate() {
+    if (!this._id || this._id.trim().length === 0) {
+      throw new Error("Project ID cannot be empty");
+    }
+
+    if (!this._name || this._name.trim().length === 0) {
+      throw new Error("Project name cannot be empty");
+    }
+
+    if (this.userId().trim().length === 0) {
+      throw new Error("User ID cannot be empty");
+    }
   }
 
-  getUserId() {
-    return this.userId;
+  name() {
+    return this._name;
   }
 
-  getCreatedAt() {
-    return this.createdAt;
+  changeName(newName: string) {
+    this._name = newName;
   }
 
-  getUpdatedAt() {
-    return this.updatedAt;
+  userId() {
+    return this._userId;
+  }
+
+  createdAt() {
+    return this._createdAt;
+  }
+
+  updatedAt() {
+    return this._updatedAt;
   }
 }

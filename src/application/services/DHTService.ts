@@ -46,14 +46,14 @@ export class DhtService {
     const dht = await this.dhtRepository.getDHTs();
 
     return dht.map((dht) => ({
-      id: dht.getId(),
-      serial: dht.getSerial(),
+      id: dht.id(),
+      serial: dht.serial(),
       project: {
-        id: dht.getProjectId(),
-        name: dht.getProjectName(),
+        id: dht.projectId(),
+        name: dht.projectName(),
       },
-      createdAt: dht.getCreatedAt(),
-      updatedAt: dht.getUpdatedAt(),
+      createdAt: dht.createdAt(),
+      updatedAt: dht.updatedAt(),
     }));
   }
 

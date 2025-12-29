@@ -1,48 +1,67 @@
 export class HistoryDHT {
-  id: string;
-  serial: string;
-  temperature: number;
-  humidity: number;
-  createdAt: Date;
-  updatedAt: Date;
+  private _id: string;
+  private _serial: string;
+  private _temperature: number;
+  private _humidity: number;
+  private _createdAt: Date;
+  private _updatedAt: Date;
 
   constructor(
-    id: string,
-    serial: string,
-    temperature: number,
-    humidity: number,
-    createdAt: Date,
-    updatedAt: Date
+    _id: string,
+    _serial: string,
+    _temperature: number,
+    _humidity: number,
+    _createdAt: Date,
+    _updatedAt: Date
   ) {
-    this.id = id;
-    this.serial = serial;
-    this.temperature = temperature;
-    this.humidity = humidity;
-    this.createdAt = createdAt;
-    this.updatedAt = updatedAt;
+    this._id = _id;
+    this._serial = _serial;
+    this._temperature = _temperature;
+    this._humidity = _humidity;
+    this._createdAt = _createdAt || new Date();
+    this._updatedAt = _updatedAt || new Date();
+    this.validate();
   }
 
-  getId() {
-    return this.id;
+  validate() {
+    if (!this._id || this._id.trim().length === 0) {
+      throw new Error("HistoryDHT ID cannot be empty");
+    }
+
+    if (!this._serial || this._serial.trim().length === 0) {
+      throw new Error("DHT serial cannot be empty");
+    }
+
+    if (!this._temperature) {
+      throw new Error("Temperature cannot be empty");
+    }
+
+    if (!this._humidity) {
+      throw new Error("Humidity cannot be empty");
+    }
   }
 
-  getSerial() {
-    return this.serial;
+  id() {
+    return this._id;
   }
 
-  getTemperature() {
-    return this.temperature;
+  serial() {
+    return this._serial;
   }
 
-  getHumidity() {
-    return this.humidity;
+  temperature() {
+    return this._temperature;
   }
 
-  getCreatedAt() {
-    return this.createdAt;
+  humidity() {
+    return this._humidity;
   }
 
-  getUpdatedAt() {
-    return this.updatedAt;
+  createdAt() {
+    return this._createdAt;
+  }
+
+  updatedAt() {
+    return this._updatedAt;
   }
 }

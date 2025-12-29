@@ -18,12 +18,12 @@ export class ProjectRepository implements IProject {
 
   async createProject(project: Project): Promise<void> {
     const user = await this.userRepository.findOneBy({
-      id: project.userId,
+      id: project.userId(),
     });
 
     const projectToSave = new PRojectEntity();
-    projectToSave.id = project.id;
-    projectToSave.name = project.name;
+    projectToSave.id = project.id();
+    projectToSave.name = project.name();
     projectToSave.users = user!;
 
     await this.projectRepository.insert(projectToSave);

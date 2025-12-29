@@ -1,46 +1,48 @@
 export class User {
-  id: string;
-  name: string;
-  email: string;
-  password: string;
-  createdAt: Date;
-  updatedAt: Date;
+  private _id: string;
+  private _name: string;
+  private _email: string;
+  private _password: string;
+  private _createdAt: Date;
+  private _updatedAt: Date;
 
   constructor(
-    id: string,
-    name: string,
-    email: string,
-    password: string,
-    createdAt: Date,
-    updatedAt: Date
+    _id: string,
+    _name: string,
+    _email: string,
+    _password: string,
+    _createdAt: Date,
+    _updatedAt: Date
   ) {
-    this.id = id;
-    this.name = name;
-    this.email = email;
-    this.password = password;
-    this.createdAt = createdAt;
-    this.updatedAt = updatedAt;
+    this._id = _id;
+    this._name = _name;
+    this._email = _email;
+    this._password = _password;
+    this._createdAt = _createdAt;
+    this._updatedAt = _updatedAt;
   }
 
-  getId() {
-    return this.id;
+  id() {
+    return this._id;
   }
 
-  getName() {
-    return this.name;
+  name() {
+    return this._name;
   }
 
-  getEmail() {
-    return this.email;
+  email() {
+    return this._email;
   }
 
-  getPassword() {
-    return this.password;
+  password() {
+    return this._password;
   }
 
-  getCreatedAt() {
-    return this.createdAt;
+  createdAt() {
+    return this._createdAt;
   }
 
-  getUpdatedAt() {}
+  updatedAt() {
+    return this._updatedAt;
+  }
 }

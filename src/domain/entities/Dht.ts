@@ -1,45 +1,60 @@
 export class DHT {
-  id: string;
-  projectId: string;
-  serial: string;
-  createdAt: Date;
-  updatedAt: Date;
+  private _id: string;
+  private _projectId: string;
+  private _serial: string;
+  private _createdAt: Date;
+  private _updatedAt: Date;
 
   constructor(
-    id: string,
-    projectId: string,
-    serial: string,
-    createdAt: Date,
-    updatedAt: Date
+    _id: string,
+    _projectId: string,
+    _serial: string,
+    _createdAt: Date,
+    _updatedAt: Date
   ) {
-    this.id = id;
-    this.projectId = projectId;
-    this.serial = serial;
-    this.createdAt = createdAt;
-    this.updatedAt = updatedAt;
+    this._id = _id;
+    this._projectId = _projectId;
+    this._serial = _serial;
+    this._createdAt = _createdAt || new Date();
+    this._updatedAt = _updatedAt || new Date();
+    this.validate()
   }
 
-  getId() {
-    return this.id;
+  validate() {
+    if (!this._id || this._id.trim().length === 0) {
+      throw new Error("DHT ID cannot be empty");
+    }
+
+    if (!this._projectId || this._projectId.trim().length === 0) {
+      throw new Error("Project ID cannot be empty");
+    }
+
+    if (!this._serial || this._serial.trim().length === 0) {
+      throw new Error("DHT serial cannot be empty");
+    }
   }
 
-  getSerial() {
-    return this.serial;
+  id() {
+    return this._id;
   }
 
-  getProjectId() {
-    return this.projectId;
+  serial() {
+    return this._serial;
   }
 
-  getCreatedAt() {
-    return this.createdAt;
+  projectId() {
+    return this._projectId;
   }
 
-  getUpdatedAt() {
-    return this.updatedAt;
+  createdAt() {
+    return this._createdAt;
   }
 
-  getProjectName(): string {
+  updatedAt() {
+    return this._updatedAt;
+  }
+
+  projectName(): string {
     return "";
   }
 }

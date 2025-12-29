@@ -14,10 +14,10 @@ export class HistoryDHTRepository implements IHistoryDHT {
   async createHistoryDHT(historyDht: HistoryDHT): Promise<void> {
     const historyEntity = new HistoryDHTEntity();
 
-    historyEntity.id = historyDht.getId();
-    historyEntity.serial = historyDht.getSerial();
-    historyEntity.temperature = historyDht.getTemperature();
-    historyEntity.humidity = historyDht.getHumidity();
+    historyEntity.id = historyDht.id();
+    historyEntity.serial = historyDht.serial();
+    historyEntity.temperature = historyDht.temperature();
+    historyEntity.humidity = historyDht.humidity();
 
     await this.historyDhtrepository.save(historyEntity);
   }

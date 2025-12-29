@@ -46,12 +46,12 @@ export class ProjectService {
     const project = await this.projectRepository.getProjects();
 
     return project.map((project) => ({
-      id: project.getId(),
-      name: project.getName(),
-      createdAt: project.getCreatedAt(),
-      updatedAt: project.getUpdatedAt(),
+      id: project.id(),
+      name: project.name(),
+      createdAt: project.createdAt(),
+      updatedAt: project.updatedAt(),
       user: {
-        id: project.getUserId(),
+        id: project.userId(),
         name: project.getUser(),
         email: project.getUserEmail(),
       },
