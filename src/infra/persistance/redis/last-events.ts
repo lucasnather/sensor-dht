@@ -1,14 +1,20 @@
-import type { ILastEvent } from "@/domain/interfaces/redis/ILastEvent.ts";
+import type { ILastEvent } from "@/domain/interfaces/redis/i-last-event.ts";
 import type { MQTTMEssage } from "@/utils/mapper/types/mqtt-message.ts";
 import { createClient, type RedisClientType } from "redis";
+
+
 
 export class LastEvents implements ILastEvent {
   static singleton: LastEvents;
   client: RedisClientType;
 
   constructor() {
+    if (!process.env.REDIS_HOST || !process.env.REDIS_EXTERNAL_PORT) {
+      throw new Error("REDIS_HOST or REDIS_EXTERNAL_PORT is not defined");
+    }
+
     this.client = createClient({
-      url: "redis://localhost:6379",
+      url: `redis://${process.env.REDIS_HOST}:${process.env.REDIS_EXTERNAL_PORT}`,
     });
   }
 

@@ -1,14 +1,16 @@
+import type { Serial } from "../value-objects/serial.ts";
+
 export class DHT {
   private _id: string;
   private _projectId: string;
-  private _serial: string;
+  private _serial: Serial;
   private _createdAt: Date;
   private _updatedAt: Date;
 
   constructor(
     _id: string,
     _projectId: string,
-    _serial: string,
+    _serial: Serial,
     _createdAt: Date,
     _updatedAt: Date
   ) {
@@ -29,9 +31,6 @@ export class DHT {
       throw new Error("Project ID cannot be empty");
     }
 
-    if (!this._serial || this._serial.trim().length === 0) {
-      throw new Error("DHT serial cannot be empty");
-    }
   }
 
   id() {
@@ -52,6 +51,11 @@ export class DHT {
 
   updatedAt() {
     return this._updatedAt;
+  }
+
+  changeSerial(newSerial: Serial) {
+    this._serial = newSerial;
+    this._updatedAt = new Date();
   }
 
   projectName(): string {

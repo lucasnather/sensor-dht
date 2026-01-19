@@ -1,6 +1,8 @@
+import type { Serial } from "../value-objects/serial.ts";
+
 export class HistoryDHT {
   private _id: string;
-  private _serial: string;
+  private _serial: Serial;
   private _temperature: number;
   private _humidity: number;
   private _createdAt: Date;
@@ -8,7 +10,7 @@ export class HistoryDHT {
 
   constructor(
     _id: string,
-    _serial: string,
+    _serial: Serial,
     _temperature: number,
     _humidity: number,
     _createdAt: Date,
@@ -26,10 +28,6 @@ export class HistoryDHT {
   validate() {
     if (!this._id || this._id.trim().length === 0) {
       throw new Error("HistoryDHT ID cannot be empty");
-    }
-
-    if (!this._serial || this._serial.trim().length === 0) {
-      throw new Error("DHT serial cannot be empty");
     }
 
     if (!this._temperature) {
@@ -55,6 +53,11 @@ export class HistoryDHT {
 
   humidity() {
     return this._humidity;
+  }
+
+  set changeSerial(newSerial: Serial) {
+    this._serial = newSerial;
+    this._updatedAt = new Date();
   }
 
   createdAt() {

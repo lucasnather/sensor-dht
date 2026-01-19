@@ -1,4 +1,4 @@
-import { DHT } from "./Dht.ts";
+import { DHT } from "./dht.ts";
 
 type Project = {
   id: string;

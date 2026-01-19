@@ -1,5 +1,5 @@
 import type { DHTEntity } from "@/infra/persistance/postgres/entities/DHTEntity.ts";
-import type { DHT } from "../entities/Dht.ts";
+import type { DHT } from "../entities/dht.ts";
 
 export interface IDHT {
   createDHT(dht: DHT): Promise<void>;

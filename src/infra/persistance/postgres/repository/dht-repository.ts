@@ -1,11 +1,12 @@
-import type { DHT } from "@/domain/entities/Dht.ts";
-import type { DHTProject } from "@/domain/entities/DHTProject.ts";
-import type { IDHT } from "@/domain/interfaces/IDHT.ts";
+import type { DHT } from "@/domain/entities/dht.ts";
+import type { DHTProject } from "@/domain/entities/dht-project.ts";
+import type { IDHT } from "@/domain/interfaces/i-dht.ts";
 import { DHTMapper } from "@/utils/mapper/dht-mapper.ts";
 import type { Repository } from "typeorm";
 import { AppDataSource } from "../data-source.ts";
 import { DHTEntity } from "../entities/DHTEntity.ts";
 import { PRojectEntity } from "../entities/ProjectEntity.ts";
+import { Serial } from "@/domain/value-objects/serial.ts";
 
 export class DHTRepository implements IDHT {
   dhtrepository: Repository<DHTEntity>;
@@ -27,7 +28,7 @@ export class DHTRepository implements IDHT {
 
     const dhtToSave = new DHTEntity();
     dhtToSave.id = dht.id();
-    dhtToSave.serial = dht.serial();
+    dhtToSave.serial = new Serial(dht.serial().toString()).toString();
     dhtToSave.projects = project!;
 
     await this.dhtrepository.insert(dhtToSave);

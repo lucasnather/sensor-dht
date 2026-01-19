@@ -1,9 +1,10 @@
-import { Project } from "./Project.ts";
+import type { Email } from "../value-objects/email.ts";
+import { Project } from "./project.ts";
 
 type User = {
   id: string;
   name: string;
-  email: string;
+  email: Email;
 };
 
 export class ProjectUser extends Project {
@@ -31,5 +32,9 @@ export class ProjectUser extends Project {
 
   getUserEmail() {
     return this.user.email;
+  }
+
+  set changeEmail(email: Email) {
+    this.user.email = email;
   }
 }

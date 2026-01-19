@@ -1,9 +1,10 @@
-import type { HistoryDHT } from "@/domain/entities/HistoryDHT.ts";
-import type { IHistoryDHT } from "@/domain/interfaces/IHistoryDHT.ts";
+import type { HistoryDHT } from "@/domain/entities/history-dht.ts";
+import type { IHistoryDHT } from "@/domain/interfaces/i-history-dht.ts";
 import { HistoryDHTMapper } from "@/utils/mapper/history-dht-mapper.ts";
 import type { Repository } from "typeorm";
 import { AppDataSource } from "../data-source.ts";
 import { HistoryDHTEntity } from "../entities/HistoryDHTEntity.ts";
+import { Serial } from "@/domain/value-objects/serial.ts";
 
 export class HistoryDHTRepository implements IHistoryDHT {
   historyDhtrepository: Repository<HistoryDHTEntity>;
@@ -15,7 +16,7 @@ export class HistoryDHTRepository implements IHistoryDHT {
     const historyEntity = new HistoryDHTEntity();
 
     historyEntity.id = historyDht.id();
-    historyEntity.serial = historyDht.serial();
+    historyEntity.serial = new Serial(historyDht.serial().toString()).toString();
     historyEntity.temperature = historyDht.temperature();
     historyEntity.humidity = historyDht.humidity();
 

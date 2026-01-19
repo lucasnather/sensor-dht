@@ -1,6 +1,6 @@
-import { Project } from "@/domain/entities/Project.ts";
-import type { ProjectUser } from "@/domain/entities/ProjectUser.ts";
-import type { IProject } from "@/domain/interfaces/IProject.ts";
+import { Project } from "@/domain/entities/project.ts";
+import type { ProjectUser } from "@/domain/entities/project-user.ts";
+import type { IProject } from "@/domain/interfaces/i-project.ts";
 import { ProjectMapper } from "@/utils/mapper/project-mapper.ts";
 import type { Repository } from "typeorm";
 import { AppDataSource } from "../data-source.ts";

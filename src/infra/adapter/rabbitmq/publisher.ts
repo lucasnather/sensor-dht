@@ -4,7 +4,11 @@ import amqp from "amqplib";
 export class Publisher implements PublisherInterface {
   private static instance: Publisher | null = null;
 
-  private constructor() {}
+  private constructor() {
+    if (!process.env.RABBITMQ_DEFAULT_USER || !process.env.RABBITMQ_DEFAULT_PASS || !process.env.RABBITMQ_EXTERNAL_AMQP_PORT) {
+      throw new Error("Missing required environment variables for RabbitMQ connection.");
+    }
+  }
 
   public static getInstance(): Publisher {
     if (!Publisher.instance) {
@@ -16,7 +20,7 @@ export class Publisher implements PublisherInterface {
   private async _connection(): Promise<any> {
     try {
       const connection = await amqp.connect(
-        "amqp://guest:guest@localhost:5672"
+        `amqp://${process.env.RABBITMQ_DEFAULT_USER}:${process.env.RABBITMQ_DEFAULT_PASS}@localhost:${process.env.RABBITMQ_EXTERNAL_AMQP_PORT}`
       );
       const channel = await connection.createChannel();
 

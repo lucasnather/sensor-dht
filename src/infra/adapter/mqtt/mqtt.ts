@@ -7,7 +7,11 @@ export class Mqtt {
   client: MqttClient;
 
   private constructor() {
-    this.client = connect("mqtt://localhost:1883", {
+    if (!process.env.MQTT_EXTERNAL_PORT || !process.env.MQTT_HOST) {
+      throw new Error("MQTT configuration is missing in environment variables");
+    }
+
+    this.client = connect(`mqtt://${process.env.MQTT_HOST}:${process.env.MQTT_EXTERNAL_PORT}`, {
       clientId: "backend-dht",
       clean: true,
     });

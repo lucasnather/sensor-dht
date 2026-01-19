@@ -4,11 +4,11 @@ services:
     container_name: dht-database
     restart: always
     ports:
-      - "5432:5432"
+      - "${POSTGRES_EXTERNAL_PORT}:5432"
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: dht
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DATABASE}
     networks:
       - dht-network
   dht-redis:
@@ -16,7 +16,7 @@ services:
     container_name: dht-redis
     restart: always
     ports:
-      - "6379:6379"
+      - "${REDIS_EXTERNAL_PORT}:6379"
     networks:
       - dht-network
   dht-rabbit:
@@ -24,11 +24,11 @@ services:
     container_name: dht-rabbit
     restart: always
     ports:
-      - "5672:5672"
-      - "15672:15672"
+      - "${RABBITMQ_EXTERNAL_AMQP_PORT}:5672"
+      - "${RABBITMQ_EXTERNAL_MANAGEMENT_PORT}:15672"
     environment:
-      RABBITMQ_DEFAULT_USER: guest
-      RABBITMQ_DEFAULT_PASS: guest
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS}
     networks:
       - dht-network
   dht-mosquitto:
@@ -36,7 +36,7 @@ services:
     container_name: dht-mosquitto
     restart: always
     ports:
-      - "1883:1883"
+      - "${MQTT_EXTERNAL_PORT}:1883"
     volumes:
       - ./mosquitto/config:/mosquitto/config
       - ./mosquitto/data:/mosquitto/data

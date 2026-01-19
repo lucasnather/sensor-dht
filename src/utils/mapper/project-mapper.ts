@@ -1,5 +1,5 @@
-import { Project } from "@/domain/entities/Project.ts";
-import { ProjectUser } from "@/domain/entities/ProjectUser.ts";
+import { Project } from "@/domain/entities/project.ts";
+import { ProjectUser } from "@/domain/entities/project-user.ts";
 import { PRojectEntity } from "@/infra/persistance/postgres/entities/ProjectEntity.ts";
 
 export class ProjectMapper {

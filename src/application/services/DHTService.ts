@@ -1,9 +1,10 @@
-import { DHT } from "@/domain/entities/Dht.ts";
-import type { IDHT } from "@/domain/interfaces/IDHT.ts";
+import { DHT } from "@/domain/entities/dht.ts";
+import type { IDHT } from "@/domain/interfaces/i-dht.ts";
 import crypto from "node:crypto";
 import type { CreateDHTDTO } from "../dto/request/dht.ts";
 import type { DHTResponse } from "../dto/response/dht.ts";
 import { DHTRepository } from "@/infra/persistance/postgres/repository/dht-repository.ts";
+import { Serial } from "@/domain/value-objects/serial.ts";
 
 export class DhtService {
   private static singleton: DhtService;
@@ -32,7 +33,7 @@ export class DhtService {
     const dhtDomain = new DHT(
       uuid,
       dht.projectId,
-      dht.serial,
+      new Serial(dht.serial),
       new Date(),
       new Date()
     );
@@ -47,7 +48,7 @@ export class DhtService {
 
     return dht.map((dht) => ({
       id: dht.id(),
-      serial: dht.serial(),
+      serial: dht.serial().toString(),
       project: {
         id: dht.projectId(),
         name: dht.projectName(),

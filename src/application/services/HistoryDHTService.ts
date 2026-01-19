@@ -1,11 +1,12 @@
-import { HistoryDHT } from "@/domain/entities/HistoryDHT.ts";
-import type { IDHT } from "@/domain/interfaces/IDHT.ts";
-import type { IHistoryDHT } from "@/domain/interfaces/IHistoryDHT.ts";
+import { HistoryDHT } from "@/domain/entities/history-dht.ts";
+import type { IDHT } from "@/domain/interfaces/i-dht.ts";
+import type { IHistoryDHT } from "@/domain/interfaces/i-history-dht.ts";
 import crypto from "node:crypto";
 import type { CreateHistoryDHTDTO } from "../dto/request/historyDht.ts";
 import type { HistoryDHTResponseDTO } from "../dto/response/historyDht.ts";
 import { HistoryDHTRepository } from "@/infra/persistance/postgres/repository/history-repository.ts";
 import { DHTRepository } from "@/infra/persistance/postgres/repository/dht-repository.ts";
+import { Serial } from "@/domain/value-objects/serial.ts";
 
 export class HistoryDhtService {
   static singleton: HistoryDhtService;
@@ -41,7 +42,7 @@ export class HistoryDhtService {
 
     const historyDhtDomain = new HistoryDHT(
       uuid,
-      historyDht.serial,
+      new Serial(historyDht.serial),
       historyDht.temperature,
       historyDht.humidity,
       new Date(),
@@ -58,7 +59,7 @@ export class HistoryDhtService {
 
     return historyDht.map((historyDht) => ({
       id: historyDht.id(),
-      serial: historyDht.serial(),
+      serial: historyDht.serial().toString(),
       temperature: historyDht.temperature(),
       humidity: historyDht.humidity(),
       createdAt: historyDht.createdAt(),

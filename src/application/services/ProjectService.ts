@@ -1,5 +1,5 @@
-import { Project } from "@/domain/entities/Project.ts";
-import type { IProject } from "@/domain/interfaces/IProject.ts";
+import { Project } from "@/domain/entities/project.ts";
+import type { IProject } from "@/domain/interfaces/i-project.ts";
 import crypto from "node:crypto";
 import type { CreateProjectDTO } from "../dto/request/project.ts";
 import type { ProjectReponse } from "../dto/response/project.ts";
@@ -53,7 +53,7 @@ export class ProjectService {
       user: {
         id: project.userId(),
         name: project.getUser(),
-        email: project.getUserEmail(),
+        email: project.getUserEmail().toString(),
       },
     }));
   }

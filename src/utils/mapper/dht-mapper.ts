@@ -1,4 +1,4 @@
-import { DHTProject } from "@/domain/entities/DHTProject.ts";
+import { DHTProject } from "@/domain/entities/dht-project.ts";
 import type { DHTEntity } from "@/infra/persistance/postgres/entities/DHTEntity.ts";
 
 export class DHTMapper {
