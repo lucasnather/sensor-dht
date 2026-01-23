@@ -15,8 +15,8 @@ export async function handleDHTMessage(payloadStr: string) {
       return;
     }
 
-    HistoryDhtService.getInstance().createHistoryDht(payload);
-    Publisher.getInstance().publisher(payloadStr);
+    await HistoryDhtService.getInstance().createHistoryDht(payload);
+    await Publisher.getInstance().publisher(payloadStr);
   } catch (err) {
     console.error("Erro ao processar mensagem MQTT:", err);
   }

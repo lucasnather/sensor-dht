@@ -1,3 +1,4 @@
+import { MessageService } from "@/application/services/MessageService.ts";
 import type { ILastEvent } from "@/domain/interfaces/redis/i-last-event.ts";
 import type { MQTTMEssage } from "@/utils/mapper/types/mqtt-message.ts";
 import { createClient, type RedisClientType } from "redis";
@@ -14,7 +15,7 @@ export class LastEvents implements ILastEvent {
     }
 
     this.client = createClient({
-      url: `redis://${process.env.REDIS_HOST}:${process.env.REDIS_EXTERNAL_PORT}`,
+      url: `redis://localhost:6379`,
     });
   }
 
@@ -38,6 +39,49 @@ export class LastEvents implements ILastEvent {
     } catch (err) {
       console.error("Erro ao buscar last event:", err);
       return null;
+    }
+  }
+
+  async xAdd(lastEvent: MQTTMEssage): Promise<void> {
+    await this.connect()
+
+    try {
+      const device = await this.client.xAdd("device:events", "*", { events: JSON.stringify(lastEvent) });
+    } catch (err) {
+      console.error("Erro ao salvar last event (redis xAdd):", err);
+    }
+  }
+
+  async xRead(): Promise<null | undefined> {
+    console.log("Lendo eventos do stream Redis");
+
+    await this.connect() 
+
+    try {
+      const events = await this.client.xRead(
+        [{ key: "device:events", id: "0-0" }],
+        { COUNT: 1, BLOCK: 0 }
+      );
+
+      console.log("Eventos lidos do stream:", events);
+
+      if (!events) {
+        return null;
+      }
+
+      for (const event of events) {
+        for (const message of event.messages) {
+          if (!message.message.event) {
+            continue;
+          }
+          
+          await MessageService.getInstance().consumeMessage(message.message.event);
+        }
+      }
+
+      console.log("Eventos lidos do stream:", events);
+    } catch (err) {
+      console.error("Erro ao ler last event (redis xRead):", err);
     }
   }
 

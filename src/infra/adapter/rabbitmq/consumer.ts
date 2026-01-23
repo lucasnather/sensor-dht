@@ -16,7 +16,7 @@ export class Consumer implements ConsumerInterface {
   private async _connection(): Promise<any> {
     try {
       const connection = await amqp.connect(
-        "amqp://guest:guest@localhost:5672"
+        `amqp://guest:guest@localhost:${process.env.RABBITMQ_EXTERNAL_AMQP_PORT}`
       );
       const channel = await connection.createChannel();
 

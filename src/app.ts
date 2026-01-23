@@ -40,6 +40,7 @@ try {
   initServices();
   Mqtt.getInstance();
   Consumer.getInstance().consumer();
+  console.log("Connected to the database successfully.");
  
 } catch (error) {
   console.error(error);

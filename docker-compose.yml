@@ -3,6 +3,8 @@ services:
     image: postgres:18
     container_name: dht-database
     restart: always
+    env_file:
+      - ./.env
     ports:
       - "${POSTGRES_EXTERNAL_PORT}:5432"
     environment:
@@ -15,14 +17,18 @@ services:
     image: redis
     container_name: dht-redis
     restart: always
+    env_file:
+      - ./.env
     ports:
-      - "${REDIS_EXTERNAL_PORT}:6379"
+      - "6380:6379"
     networks:
       - dht-network
   dht-rabbit:
     image: rabbitmq:3-management
     container_name: dht-rabbit
     restart: always
+    env_file:
+      - ./.env
     ports:
       - "${RABBITMQ_EXTERNAL_AMQP_PORT}:5672"
       - "${RABBITMQ_EXTERNAL_MANAGEMENT_PORT}:15672"
@@ -34,6 +40,8 @@ services:
   dht-mosquitto:
     image: eclipse-mosquitto
     container_name: dht-mosquitto
+    env_file:
+      - ./.env
     restart: always
     ports:
       - "${MQTT_EXTERNAL_PORT}:1883"
